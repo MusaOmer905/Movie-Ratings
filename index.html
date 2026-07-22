@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Movie Ratings </title>
+<style>
+body{
+    background-color: darkblue;
+    padding: 0;
+    margin:0;
+}
+.container{
+background-color:lightskyblue;
+width:80%;
+padding:20px;
+margin:20px auto;
+border-radius: 10px;
+box-sizing: border-box;
+box-shadow: 0 0 10px red;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:10px auto;
+    box-sizing: border-box;
+    border-radius:10px;
+    border:1px solid lightgreen;
+}
+.movies{
+display: flex;
+flex-wrap: wrap;
+justify-content: space-around;
+}
+.card{
+    background-color: white;
+margin:10px;
+padding:10px;
+width:200px;
+border-radius: 10px;
+box-shadow: 0 0 10px red;
+}
+.card img{
+    width:100%;
+    height: auto;
+    border-radius: 5px;
+}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1> HOLLYWOOD MOVIES </h1>
+<input onkeyup="searchMovies()" type="text" placeholder="Search...." id="Searchinput">
+<div class="movies">
+
+<div class="card">
+<img alt="j" src="https://m.media-amazon.com/images/I/91HPlz8j6XL._AC_UF1000,1000_QL80_.jpg">
+<h3> Jurrasic World </h3>
+<h3> Rating: 9.1 </h3>
+</div>
+
+<div class="card">
+<img alt="j" src="https://media.vanityfair.com/photos/5b16c93863b65d128d354850/master/w_2560%2Cc_limit/Jurassic-Park-Fallen-Kingdom-Lawson-Review.jpg">
+<h3> Jurrasic World Fallen Kingdom </h3>
+<h3> Rating: 8.5 </h3>
+</div>
+
+<div class="card">
+<img alt="j" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc7OZwTa8vVVCey8CCgASTdieTRS4KuP2Kkw718RVRCZJLfAt4rxVDr_Bt&s=10">
+<h3> Jurrasic World Dominion </h3>
+<h3> Rating: 7.8 </h3>
+</div>
+
+<div class="card">
+<img alt="j" src="https://m.media-amazon.com/images/M/MV5BNjg2NTcwYWQtYzk4NS00MTJhLWEzZjItMzIxNjk3YzlkYzU0XkEyXkFqcGc@._V1_.jpg">
+<h3> Jurrasic World Rebirth </h3>
+<h3> Rating: 8.7 </h3>
+</div>
+</div>
+</div>
+<script>
+function searchMovies(){
+    let input = document.getElementById("Searchinput").value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+    for(let i = 0; i < cards.length; i++){
+        let title = cards[i].getElementsByTagName("h3")[0].innerHTML.toLowerCase(); 
+        if(title.indexOf(input)>-1){
+cards[i].style.display = "";
+        }
+else{
+    cards[i].style.display = "none";
+}
+    }
+}
+    </script>
+</body>
+    </html>
